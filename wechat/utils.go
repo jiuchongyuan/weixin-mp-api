@@ -1,8 +1,9 @@
 package wechat
 
-import "strings"
-
-import "unicode/utf8"
+import (
+	"strings"
+	"unicode/utf8"
+)
 
 type requestOptions struct {
 	retryable         bool

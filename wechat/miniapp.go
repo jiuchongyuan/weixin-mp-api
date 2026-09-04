@@ -100,8 +100,6 @@ func (w *Wechat) GetUserPhoneNumber(ctx context.Context, code string, options ..
 				"access_token": accessToken,
 			}).
 			SetBody(map[string]string{"code": code}).
-			SetResult(GetUserPhoneNumberResponse{}).
-			SetError(ErrResponse{}).
 			Post("/wxa/business/getuserphonenumber")
 		if err != nil {
 			return nil, err

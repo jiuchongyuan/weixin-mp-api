@@ -59,7 +59,7 @@ func checkResponseError(errCode int, errMsg string) error {
 }
 
 func loadSuccessResponse[T any](resp *resty.Response, check func(*T) error) (*T, error) {
-	if resp.IsError() {
+	if resp.IsStatusFailure() {
 		var result ErrResponse
 		err := json.Unmarshal(resp.Bytes(), &result)
 		if err != nil {
@@ -67,7 +67,7 @@ func loadSuccessResponse[T any](resp *resty.Response, check func(*T) error) (*T,
 		}
 		return nil, result
 	}
-	if resp.IsSuccess() {
+	if resp.IsStatusSuccess() {
 		var result T
 		err := json.Unmarshal(resp.Bytes(), &result)
 		if err != nil {
